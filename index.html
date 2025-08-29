@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <title>Les Vrais Noobs</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-neon">
+  <!-- Splash -->
+  <div id="splash">
+    <div class="splash-inner">
+      <img src="logo.png" alt="logo" class="logo"/>
+      <div class="pulse glow">Les Vrais Noobs</div>
+      <button id="enterBtn" class="btn primary">Entrer</button>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header id="topbar" class="hidden">
+    <div class="left">
+      <button id="backBtn" class="icon-btn" title="Retour">⟵</button>
+    </div>
+    <div class="center">
+      <span id="title">Joueurs</span>
+    </div>
+    <div class="right">
+      <button id="musicBtn" class="icon-btn" title="Musique">🎧</button>
+      <button id="themeBtn" class="icon-btn" title="Thème">🎨</button>
+    </div>
+  </header>
+
+  <!-- Pages -->
+  <main id="pages">
+    <!-- Page 1: Players -->
+    <section class="page active" id="page-players">
+      <h1>Qui joue ?</h1>
+      <div class="players-input">
+        <input id="playerName" placeholder="Prénom…" maxlength="16">
+        <button id="addPlayer" class="btn">Ajouter</button>
+      </div>
+      <div id="playersList" class="chips"></div>
+      <div class="avatars-tip">Astuce: touche un joueur pour changer son emoji.</div>
+      <button id="continueToMode" class="btn primary wide">Continuer</button>
+    </section>
+
+    <!-- Page 2: Mode -->
+    <section class="page" id="page-mode">
+      <h1>Choisis l'ambiance</h1>
+      <div class="modes-grid">
+        <button class="card-mode" data-mode="Soft">🌈 Soft</button>
+        <button class="card-mode" data-mode="Hot">🔥 Hot</button>
+        <button class="card-mode" data-mode="Spicy">🍷 Spicy</button>
+        <button class="card-mode" data-mode="Ultra">💋 Ultra</button>
+      </div>
+      <div class="shot-row">
+        <label>Shot Timer (sec)</label>
+        <input id="shotTimer" type="range" min="45" max="180" value="90" step="15">
+        <span id="shotVal">90</span>
+      </div>
+      <button id="continueToGames" class="btn primary wide">Continuer</button>
+    </section>
+
+    <!-- Page 3: Game select -->
+    <section class="page" id="page-games">
+      <h1>Choisis un jeu</h1>
+      <div class="games-grid">
+        <div class="game-card" data-game="truthdare">
+          <div class="game-art gradient-1">💣</div>
+          <div class="game-title">Action ou Vérité</div>
+        </div>
+        <div class="game-card" data-game="haveiever">
+          <div class="game-art gradient-2">🥃</div>
+          <div class="game-title">J'ai déjà</div>
+        </div>
+        <div class="game-card" data-game="purple">
+          <div class="game-art gradient-3">🃏</div>
+          <div class="game-title">Purple</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Gameplay hub -->
+    <section class="page" id="page-play">
+      <div id="hud">
+        <div id="turnLabel">Tour: —</div>
+        <div id="scoreLabel">Scores</div>
+        <div id="timerLabel">Shot dans —s</div>
+      </div>
+      <div id="table">
+        <!-- dynamic content per game -->
+      </div>
+      <div class="controls">
+        <button id="btnPrev" class="btn ghost">Retour</button>
+        <button id="btnNext" class="btn primary">Suivant</button>
+        <button id="btnRefuse" class="btn danger">Refuser</button>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Audio -->
+    <audio id="bgm" src="background.wav" loop preload="auto"></audio>
+    <audio id="sfxWin" src="win.wav" preload="auto"></audio>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
